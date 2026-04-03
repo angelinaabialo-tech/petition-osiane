@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pétition OSIANE 2026 – Points de présence pour les petits entrepreneurs</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; color: #222; }
+  header {
+    background: linear-gradient(135deg, #1a7a3e, #0f5429);
+    color: white; padding: 32px 24px; text-align: center;
+  }
+  header .badges { display: flex; justify-content: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+  .badge-osiane { background: white; color: #1a7a3e; font-weight: 900; font-size: 1rem; padding: 5px 14px; border-radius: 6px; letter-spacing: 2px; }
+  .badge-edition { background: #e87722; color: white; font-weight: 700; font-size: 0.85rem; padding: 5px 12px; border-radius: 20px; }
+  header h1 { font-size: 1.5rem; font-weight: 800; line-height: 1.3; margin-bottom: 10px; }
+  header p { font-size: 0.95rem; opacity: 0.9; max-width: 560px; margin: 0 auto; line-height: 1.6; }
+
+  .counter-bar {
+    background: white; border-bottom: 3px solid #e87722;
+    padding: 16px 24px; display: flex; justify-content: center;
+    align-items: center; gap: 40px; flex-wrap: wrap;
+  }
+  .counter-item { text-align: center; }
+  .counter-item .num { font-size: 2.2rem; font-weight: 900; color: #1a7a3e; }
+  .counter-item .label { font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+  .progress-wrap { background: #e0e0e0; border-radius: 20px; height: 10px; width: 200px; overflow: hidden; margin: 6px auto 0; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #1a7a3e, #e87722); border-radius: 20px; transition: width 1s ease; }
+
+  .main { max-width: 720px; margin: 28px auto; padding: 0 16px; }
+
+  .why-card {
+    background: white; border-radius: 12px; padding: 28px;
+    margin-bottom: 22px; box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    border-left: 5px solid #e87722;
+  }
+  .why-card h2 { font-size: 1.1rem; color: #1a7a3e; margin-bottom: 12px; font-weight: 800; }
+  .why-card p { font-size: 0.93rem; line-height: 1.75; color: #444; margin-bottom: 10px; }
+
+  .form-card {
+    background: white; border-radius: 12px; padding: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07); margin-bottom: 22px;
+  }
+  .form-card h2 { font-size: 1.15rem; color: #1a7a3e; font-weight: 800; margin-bottom: 4px; }
+  .form-card .subtitle { font-size: 0.86rem; color: #999; margin-bottom: 22px; }
+
+  .form-row { display: flex; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+  .form-group { flex: 1; min-width: 200px; display: flex; flex-direction: column; }
+  .form-group label { font-size: 0.83rem; font-weight: 600; color: #333; margin-bottom: 5px; }
+  .form-group input, .form-group select, .form-group textarea {
+    border: 1.5px solid #ddd; border-radius: 8px; padding: 10px 13px;
+    font-size: 0.92rem; color: #222; outline: none; transition: border-color 0.2s;
+    background: #fafafa; font-family: inherit;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: #1a7a3e; background: white;
+  }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+
+  .checkbox-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin-bottom: 18px; font-size: 0.87rem; color: #555; line-height: 1.5;
+  }
+  .checkbox-row input[type=checkbox] { accent-color: #1a7a3e; width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; }
+
+  .btn-sign {
+    width: 100%; background: linear-gradient(135deg, #1a7a3e, #145c30);
+    color: white; border: none; border-radius: 10px; padding: 15px;
+    font-size: 1.05rem; font-weight: 700; cursor: pointer; transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn-sign:hover { opacity: 0.91; transform: translateY(-1px); }
+  .btn-sign:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  .alert {
+    display: none; border-radius: 10px; padding: 16px 18px;
+    font-size: 0.93rem; font-weight: 600; margin-top: 14px; text-align: center;
+  }
+  .alert.success { background: #e8f5ee; border: 1.5px solid #1a7a3e; color: #1a7a3e; }
+  .alert.error { background: #fdecea; border: 1.5px solid #e53935; color: #b71c1c; }
+
+  .signataires-card {
+    background: white; border-radius: 12px; padding: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07); margin-bottom: 22px;
+  }
+  .signataires-card h2 { font-size: 1.05rem; color: #1a7a3e; font-weight: 800; margin-bottom: 16px; }
+  .sig-list { max-height: 280px; overflow-y: auto; }
+  .sig-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid #f0f0f0;
+    animation: fadeIn 0.4s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; } }
+  .sig-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: linear-gradient(135deg, #1a7a3e, #e87722);
+    color: white; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 0.88rem; flex-shrink: 0;
+  }
+  .sig-name { font-weight: 600; font-size: 0.9rem; color: #222; }
+  .sig-meta { font-size: 0.77rem; color: #999; }
+  .sig-msg { font-size: 0.8rem; color: #666; font-style: italic; margin-top: 2px; }
+  .loading-sigs { text-align: center; color: #bbb; font-size: 0.88rem; padding: 20px 0; }
+
+  .share-card {
+    background: linear-gradient(135deg, #fff8f3, #fff);
+    border: 1.5px solid #e87722; border-radius: 12px;
+    padding: 22px; text-align: center; margin-bottom: 22px;
+  }
+  .share-card h3 { font-size: 0.98rem; color: #e87722; font-weight: 800; margin-bottom: 6px; }
+  .share-card p { font-size: 0.86rem; color: #777; margin-bottom: 14px; }
+  .share-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btn-sh { padding: 9px 18px; border-radius: 8px; font-size: 0.86rem; font-weight: 700; cursor: pointer; border: none; transition: opacity 0.2s; }
+  .btn-sh:hover { opacity: 0.85; }
+  .btn-wa { background: #25D366; color: white; }
+  .btn-copy { background: #1a7a3e; color: white; }
+  .btn-fb { background: #1877F2; color: white; }
+
+  footer { text-align: center; padding: 20px; font-size: 0.78rem; color: #bbb; }
+
+  @media(max-width: 480px) {
+    header h1 { font-size: 1.2rem; }
+    .counter-bar { gap: 20px; }
+    .form-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badges">
+    <span class="badge-osiane">OSIANE</span>
+    <span class="badge-edition">10e Édition · 2026</span>
+  </div>
+  <h1>✊ Maintenons les points de présence<br>pour les petits entrepreneurs !</h1>
+  <p>OSIANE est notre salon, notre opportunité, notre tremplin. En cette 10e édition historique, aucun entrepreneur ne devrait être laissé de côté.</p>
+</header>
+
+<div class="counter-bar">
+  <div class="counter-item">
+    <div class="num" id="sigCount">…</div>
+    <div class="label">Signataires</div>
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+  <div class="counter-item">
+    <div class="num">100</div>
+    <div class="label">Objectif</div>
+  </div>
+  <div class="counter-item">
+    <div class="num" id="daysLeft">—</div>
+    <div class="label">Jours avant OSIANE</div>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="why-card">
+    <h2>📢 Pourquoi cette pétition ?</h2>
+    <p>Le Salon International OSIANE est depuis 9 ans le rendez-vous incontournable de la tech et de l'innovation en Afrique centrale. Pour cette <strong>10e édition anniversaire</strong> sous le thème <strong>"KOKOBA – Créons des écosystèmes à forte valeur ajoutée"</strong>, nous apprenons que les points de présence à tarif accessible pour les petits entrepreneurs ne seraient pas reconduits. L'offre la moins chère débuterait désormais à <strong>1 million de FCFA</strong>.</p>
+    <p>Pour des centaines de jeunes entrepreneurs, startups et porteurs de projets locaux, ces points de présence étaient <strong>la seule porte d'entrée</strong> vers l'écosystème numérique : visibilité, rencontres, partenariats, financements potentiels.</p>
+    <p>Ensemble, demandons le rétablissement d'une formule accessible — village des micro-entrepreneurs, point de présence solidaire, ou tout autre dispositif adapté à notre réalité.</p>
+  </div>
+
+  <div class="form-card">
+    <h2>✍️ Signer la pétition</h2>
+    <p class="subtitle">Votre signature compte. Chaque nom renforce notre message.</p>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Prénom et Nom *</label>
+        <input type="text" id="name" placeholder="Ex: Jean Moukala">
+      </div>
+      <div class="form-group">
+        <label>Ville *</label>
+        <input type="text" id="city" placeholder="Ex: Brazzaville">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Secteur d'activité *</label>
+        <select id="sector">
+          <option value="">-- Choisir --</option>
+          <option>Tech / Numérique</option>
+          <option>Commerce</option>
+          <option>Artisanat / Créatif</option>
+          <option>Agroalimentaire</option>
+          <option>Finance / Fintech</option>
+          <option>Éducation</option>
+          <option>Santé</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Participations à OSIANE</label>
+        <select id="times">
+          <option value="Première fois">Première fois</option>
+          <option value="1 fois">1 fois</option>
+          <option value="2 fois">2 fois</option>
+          <option value="3 fois ou plus">3 fois ou plus</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-bottom:14px">
+      <label>Pourquoi OSIANE compte pour vous ? (optionnel)</label>
+      <textarea id="message" placeholder="Partagez votre témoignage en quelques mots. Votre histoire peut faire la différence."></textarea>
+    </div>
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="consent">
+      <label for="consent">J'accepte que mon nom et ma ville soient transmis à l'organisation du Salon OSIANE dans le cadre de cette pétition.</label>
+    </div>
+
+    <button class="btn-sign" id="btnSign" onclick="sign()">✊ Je signe cette pétition</button>
+    <div class="alert success" id="alertSuccess">🎉 Merci pour votre signature ! Partagez autour de vous pour maximiser l'impact.</div>
+    <div class="alert error" id="alertError">❌ Une erreur est survenue. Veuillez réessayer.</div>
+  </div>
+
+  <div class="signataires-card">
+    <h2>👥 Signataires récents</h2>
+    <div class="sig-list" id="sigList">
+      <div class="loading-sigs">Chargement des signatures…</div>
+    </div>
+  </div>
+
+  <div class="share-card">
+    <h3>📲 Partagez et faites signer !</h3>
+    <p>Plus nous sommes nombreux, plus notre demande sera entendue.</p>
+    <div class="share-btns">
+      <button class="btn-sh btn-wa" onclick="shareWA()">📱 WhatsApp</button>
+      <button class="btn-sh btn-fb" onclick="shareFB()">Facebook</button>
+      <button class="btn-sh btn-copy" onclick="copyLink()">🔗 Copier le lien</button>
+    </div>
+  </div>
+
+</div>
+
+<footer>Pétition initiée par des petits entrepreneurs de Brazzaville · OSIANE 2026 · 2–5 juin 2026, Grand Hôtel de Kintélé</footer>
+
+<!-- Firebase SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, getDocs, orderBy, query, limit, serverTimestamp }
+    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCowjD6qi03Mt5ajN9vhco0Fq-BeefIDH0",
+    authDomain: "petition-osiane.firebaseapp.com",
+    projectId: "petition-osiane",
+    storageBucket: "petition-osiane.firebasestorage.app",
+    messagingSenderId: "1030420091009",
+    appId: "1:1030420091009:web:b395189101e07b02bf7d80"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Jours avant OSIANE
+  const diff = Math.ceil((new Date('2026-06-02') - new Date()) / 86400000);
+  document.getElementById('daysLeft').textContent = diff > 0 ? diff : 0;
+
+  // Charger les signatures
+  async function loadSigs() {
+    try {
+      const q = query(collection(db, "signatures"), orderBy("createdAt", "desc"), limit(30));
+      const snap = await getDocs(q);
+      const total = snap.size;
+      document.getElementById('sigCount').textContent = total;
+      document.getElementById('progressFill').style.width = Math.min((total/100)*100, 100) + '%';
+
+      const list = document.getElementById('sigList');
+      if (snap.empty) {
+        list.innerHTML = '<div class="loading-sigs">Soyez le·la premier·e à signer !</div>';
+        return;
+      }
+      list.innerHTML = '';
+      snap.forEach(doc => {
+        const d = doc.data();
+        const initials = d.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2);
+        const div = document.createElement('div');
+        div.className = 'sig-item';
+        div.innerHTML = `
+          <div class="sig-avatar">${initials}</div>
+          <div>
+            <div class="sig-name">${d.name}</div>
+            <div class="sig-meta">${d.city} · ${d.sector} · ${d.times}</div>
+            ${d.message ? `<div class="sig-msg">"${d.message.slice(0,80)}${d.message.length>80?'…':''}"</div>` : ''}
+          </div>`;
+        list.appendChild(div);
+      });
+    } catch(e) {
+      document.getElementById('sigList').innerHTML = '<div class="loading-sigs">Impossible de charger les signatures.</div>';
+    }
+  }
+
+  loadSigs();
+
+  // Signer
+  window.sign = async function() {
+    const name = document.getElementById('name').value.trim();
+    const city = document.getElementById('city').value.trim();
+    const sector = document.getElementById('sector').value;
+    const times = document.getElementById('times').value;
+    const message = document.getElementById('message').value.trim();
+    const consent = document.getElementById('consent').checked;
+
+    document.getElementById('alertSuccess').style.display = 'none';
+    document.getElementById('alertError').style.display = 'none';
+
+    if (!name || !city || !sector) { alert('Merci de remplir les champs obligatoires (Nom, Ville, Secteur).'); return; }
+    if (!consent) { alert('Merci d\'accepter les conditions pour signer.'); return; }
+
+    const btn = document.getElementById('btnSign');
+    btn.disabled = true;
+    btn.textContent = 'Envoi en cours…';
+
+    try {
+      await addDoc(collection(db, "signatures"), {
+        name, city, sector, times, message,
+        createdAt: serverTimestamp()
+      });
+      document.getElementById('alertSuccess').style.display = 'block';
+      document.getElementById('name').value = '';
+      document.getElementById('city').value = '';
+      document.getElementById('sector').value = '';
+      document.getElementById('message').value = '';
+      document.getElementById('consent').checked = false;
+      loadSigs();
+    } catch(e) {
+      document.getElementById('alertError').style.display = 'block';
+    }
+
+    btn.disabled = false;
+    btn.textContent = '✊ Je signe cette pétition';
+  };
+
+  // Partage
+  window.shareWA = () => window.open('https://wa.me/?text=' + encodeURIComponent('✊ Signe cette pétition pour qu\'on puisse tous participer à OSIANE 2026 ! ' + window.location.href), '_blank');
+  window.shareFB = () => window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href), '_blank');
+  window.copyLink = () => navigator.clipboard.writeText(window.location.href).then(() => alert('Lien copié !'));
+</script>
+
+</body>
+</html>
